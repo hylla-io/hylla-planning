@@ -1,0 +1,11 @@
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
+
+# Claude / dev tooling
+.playwright-mcp/
+.claude/settings.local.json
+
+# Node (in case we add tooling later)
+node_modules/
