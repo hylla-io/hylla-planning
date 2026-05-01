@@ -195,7 +195,108 @@ record. That's by design.
 
 ---
 
-## 8. Things I haven't done that might bite
+## 8. Reading list — every md the next session must inspect
+
+Ordered by priority. For each: where it lives, what it's authoritative for, and how
+fresh it is relative to this session's decisions.
+
+### 8.1 Tier-0 — read first
+
+These define the current architecture and the carry-forward.
+
+| File | Status | Notes |
+|---|---|---|
+| `hylla-planning/NEXT.md` | ✅ current (this file) | Carry-forward + reading list + resume instructions |
+| `hylla-planning/hylla-architecture.md` | ✅ current | Cross-product source-of-truth — all recent decisions live here |
+| `hylla-planning/apple-developer-enrollment.md` | ✅ current | DUNS playbook + D&B mitigation |
+| `hylla-planning/renovate-setup.md` | ✅ current | GitHub App install + per-repo config |
+| `hylla-planning/stil-mobile-chrome.md` | ✅ current | Mobile chrome shipped in `stil`; deferred items list |
+
+### 8.2 Tier-1 — patch before scaffolding
+
+Per-product / per-adapter docs that pre-date this session's pivots and need updating.
+Listed with what's stale.
+
+| File | Status | What changed since |
+|---|---|---|
+| `hylla-planning/tillsyn-project.md` | ⚠️ stale | "Surfaces" still says Capacitor mobile + Electron desktop. Needs Phase 1 native-Swift macOS+iOS / Phase 2 Electron+Capacitor split. iOS activation flow added (current); Phase 1 surfaces section out of date. |
+| `hylla-planning/hylla-brand-surfaces.md` | ⚠️ stale | Describes four separate repos (`hylla-brand`, `hylla-decks`, `hylla-emails`, `hylla-pdfs`). Decision: **one** grouped repo `hylla-brand/` with `assets/` + `decks/` + `emails/` + `pdfs/` subdirs. |
+| `hylla-planning/stil-project.md` | ⚠️ partially stale | sjal references gone (✅). Missing: `hylla-play`, `hylla-shared`, `hylla-vim` repo entries; permanent 0.x.y versioning; bridge protocol JSON addition. |
+| `hylla-planning/lykta-project.md` | ⚠️ stale | No Phase 2 deferral note. Otherwise unchanged. |
+| `hylla-planning/hylla-project.md` | ⚠️ stale | No Apple-only-now context. Hylla product is desktop-only, no iOS app planned. |
+| `hylla-planning/license-server.md` | ⚠️ stale | Doesn't mention `hylla-brand/emails/` consumption pattern. |
+| `hylla-planning/ro-email-project.md` | ⚠️ partially stale | sjal removed (✅), iOS distribution split added (✅). Stale: `ro-shared/` listed as separate repo — it's now `hylla-shared/ro/{gmail,webkit,llm}/` sub-packages. |
+| `hylla-planning/ro-project.md` | ⚠️ partially stale | Same as ro-email-project.md — `ro-shared/` reference needs updating. |
+
+### 8.3 Tier-2 — durable but possibly drift-prone
+
+Read for context; may or may not need updating depending on what the next session decides.
+
+| File | Status | Notes |
+|---|---|---|
+| `hylla-planning/hylla-cloud-auth.md` | unknown | Never read this session. |
+| `hylla-planning/hylla-investor.md` | unknown | Investor-facing materials. Read before any fundraising deck work. |
+| `hylla-planning/github-org-followups.md` | unknown | Never read this session. Probably has org-level setup tasks. |
+| `hylla-planning/README.md` | partially stale | sjal cleaned; layout description may be out of date now that planning lives at `hylla-planning/`. |
+
+### 8.4 Tier-3 — Tillsyn's own project rules (real gap, never fully read)
+
+Active Go project at `hylla/tillsyn/main/` with substantial rules + workflow. Must
+read before any change touches Tillsyn's existing code (daemon, TUI, mage build, drops).
+
+| File | Size | Authoritative for |
+|---|---|---|
+| `hylla/tillsyn/main/CLAUDE.md` | 36k | Coordination model, drop workflow, cascade plan, Tillsyn-side project rules |
+| `hylla/tillsyn/main/WIKI.md` | 30k | Living wiki for Tillsyn architecture |
+| `hylla/tillsyn/main/AGENTS.md` | 13k | Tillsyn's agent definitions / role contracts |
+| `hylla/tillsyn/main/PLAN.md` | 208k | Tillsyn's cascade plan (huge — skim, don't read linearly) |
+| `hylla/tillsyn/main/AGENT_CASCADE_DESIGN.md` | 34k | Cascade architecture details |
+| `hylla/tillsyn/main/STEWARD_ORCH_PROMPT.md` | 43k | STEWARD orchestrator prompt |
+| `hylla/tillsyn/main/SEMI-FORMAL-REASONING.md` | 8k | Tillsyn's local reasoning rules |
+| `hylla/tillsyn/main/REFINEMENTS.md` | 9k | In-flight refinements |
+| `hylla/tillsyn/main/HYLLA_REFINEMENTS.md` | 5k | Hylla-side refinements affecting Tillsyn |
+| `hylla/tillsyn/main/HYLLA_WIKI.md` | 5k | Hylla-side wiki excerpts |
+| `hylla/tillsyn/main/HYLLA_FEEDBACK.md` | 2k | Feedback log |
+| `hylla/tillsyn/main/LEDGER.md` | 3k | Decision ledger |
+| `hylla/tillsyn/main/WIKI_CHANGELOG.md` | <1k | Wiki changelog |
+| `hylla/tillsyn/main/README.md` | 82k | Public-facing README (huge — skim) |
+| `hylla/tillsyn/main/CONTRIBUTING.md` | 4k | Contribution guide |
+| `hylla/tillsyn/main/tillsyn-project.md` | 29k | Likely a copy/sibling of the planning version — reconcile |
+| `hylla/tillsyn/main/DROP_1_75_ORCH_PROMPT.md` | 5k | Active drop's orch prompt |
+| `hylla/tillsyn/main/workflow/example/drops/WORKFLOW.md` | — | Drop workflow definition (CLAUDE.md says "read at start of every drop") |
+
+### 8.5 Tier-4 — never explored (real gaps, must peek)
+
+Could be safe to ignore, could be live. The next session should do a 2-minute peek
+on each:
+
+- `hylla/old/` — never inspected. Could be archived legacy or could be live.
+- `hylla/autent/` — internal Go project, has `magefiles/`. Unknown purpose.
+- `hylla/blick/` — internal Go project. Unknown purpose.
+- `hylla/laslig/` — internal Go project. Tillsyn's `evanmschultz/hylla` go.mod imports it.
+- `hylla/rak/` — internal Go project.
+- `hylla/ta/` — internal Go project.
+- `hylla/valv/` — internal Go project.
+- `hylla/docs/` — never explored.
+- `hylla/research/` — never explored.
+- `hylla/sjal/` — deprecated per dev; staying for now.
+- `hylla/PLAN.md` — **out of date per dev. Don't read.**
+- `hylla/hylla_logos/` — static brand assets at hylla root level. May move into `hylla-brand/assets/` when scaffolded; for now, separate from `hylla-planning/assets/hylla_logos/`.
+
+### 8.6 Tier-5 — adapter-repo READMEs (skim each before touching)
+
+Each adapter repo has its own README that may or may not reflect this session's
+decisions:
+
+- `hylla/stil/main/README.md` — small, current.
+- `hylla/stil-swift/main/README.md` — skeleton.
+- `hylla/stil-solid/main/README.md` — sjal cleaned this session (`6253e32`).
+- `hylla/lykta/main/README.md` — skeleton.
+- `hylla/ro-vim/main/README.md` — skeleton (will rename to `hylla-vim/`).
+
+---
+
+## 9. Things I haven't done that might bite
 
 - **Hooks not migrated** — `~/.claude/hooks/save_tillsyn_auth.sh` etc. fire per-session, not per-cwd. They should still work. Not verified.
 - **MCP servers** — same. The Tillsyn MCP, Hylla MCP, Playwright MCP, Context7 MCP are all configured at the user level (`~/.claude/`), not project level. Should follow the new session.
